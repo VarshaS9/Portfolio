@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varsha S | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:     #0d1117;
+  --bg2:    #161b22;
+  --bg3:    #1c2330;
+  --border: #30363d;
+  --text:   #e6edf3;
+  --muted:  #8b949e;
+  --accent: #58a6ff;
+  --accent2:#1f6feb;
+  --amber:  #d29922;
+  --font:   'DM Sans', sans-serif;
+  --serif:  'DM Serif Display', serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0;
+  background: rgba(13,17,23,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 200;
+  height: 56px;
+}
+
+.nav-logo { font-family: var(--serif); font-size: 17px; color: var(--text); }
+.nav-links { display: flex; gap: 4px; list-style: none; }
+.nav-links a {
+  display: block; padding: 6px 12px;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted); text-decoration: none;
+  border-radius: 6px; transition: all 0.2s;
+}
+.nav-links a:hover { color: var(--text); background: var(--bg3); }
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+.section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+.section:last-of-type { border-bottom: none; }
+
+.sec-title {
+  font-family: var(--serif);
+  font-size: 26px; color: var(--text);
+  margin-bottom: 28px;
+}
+
+/* ── INTRO ── */
+#intro { padding: 80px 0 68px; border-bottom: 1px solid var(--border); }
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px; align-items: center;
+}
+
+.intro-photo {
+  width: 130px; height: 130px;
+  border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--border);
+  display: block; flex-shrink: 0;
+}
+
+.intro-name {
+  font-family: var(--serif);
+  font-size: 48px; line-height: 1.0;
+  color: var(--text); margin-bottom: 6px;
+}
+
+.intro-role { font-size: 15px; color: var(--muted); margin-bottom: 20px; }
+.intro-role strong { color: var(--accent); font-weight: 500; }
+
+.intro-statement {
+  font-size: 15px; line-height: 1.8;
+  color: #adbac7; max-width: 560px;
+  border-left: 3px solid var(--accent2);
+  padding-left: 16px; margin-bottom: 28px;
+}
+
+.intro-stats { display: flex; gap: 32px; margin-bottom: 28px; }
+.stat-val { font-family: var(--serif); font-size: 24px; color: var(--text); line-height: 1; }
+.stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+.contact-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 16px; font-size: 13px; font-weight: 500;
+  color: var(--muted); background: var(--bg2);
+  border: 1px solid var(--border); border-radius: 6px;
+  text-decoration: none; transition: all 0.2s;
+}
+.contact-link:hover { color: var(--text); border-color: var(--accent); background: var(--bg3); }
+.contact-link svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+
+/* ── EDUCATION ── */
+.edu-card {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+.edu-left { padding: 28px 32px; background: var(--bg2); border-right: 1px solid var(--border); }
+.edu-degree { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.edu-uni { font-size: 13px; color: var(--accent); margin-bottom: 3px; }
+.edu-period { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+.edu-cgpa { font-family: var(--serif); font-size: 48px; color: var(--text); line-height: 1; }
+.edu-cgpa-lbl { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.edu-badge-gold {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  color: var(--amber); background: rgba(210,153,34,0.1);
+  border: 1px solid rgba(210,153,34,0.3);
+  padding: 4px 10px; border-radius: 4px; margin-top: 16px;
+}
+.edu-right { padding: 28px 32px; background: var(--bg3); }
+.edu-right-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+}
+.course-list { list-style: none; }
+.course-list li {
+  font-size: 13.5px; color: #adbac7;
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.course-list li:last-child { border-bottom: none; }
+.course-list li::before {
+  content: ''; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--accent); flex-shrink: 0;
+}
+
+/* ── WORK ── */
+.work-card {
+  border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; background: var(--bg2);
+}
+.work-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; flex-wrap: wrap; gap: 12px;
+  padding: 28px 32px 20px; border-bottom: 1px solid var(--border);
+}
+.work-role { font-size: 17px; font-weight: 600; color: var(--text); }
+.work-company { font-size: 13px; color: var(--accent); font-weight: 500; margin-top: 3px; }
+.work-period {
+  font-size: 11px; color: var(--muted);
+  background: var(--bg3); border: 1px solid var(--border);
+  padding: 4px 12px; border-radius: 20px; white-space: nowrap;
+}
+.work-body { padding: 20px 32px 28px; }
+
+.work-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 28px;
+}
+.work-list li {
+  font-size: 13.5px; color: #adbac7;
+  display: flex; gap: 10px;
+  align-items: baseline; line-height: 1.6;
+}
+.work-list li::before {
+  content: '▸'; color: var(--accent);
+  font-size: 11px; flex-shrink: 0;
+}
+
+/* ── PROJECTS ── */
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.proj-card {
+  border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; background: var(--bg2);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.proj-card:hover { border-color: rgba(88,166,255,0.4); transform: translateY(-3px); }
+
+.proj-img {
+  width: 100%; height: 150px;
+  object-fit: cover; display: block;
+  border-bottom: 1px solid var(--border);
+}
+.proj-img-placeholder {
+  width: 100%; height: 150px; background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; border-bottom: 1px solid var(--border);
+}
+
+.proj-body { padding: 18px 20px; }
+.proj-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.proj-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 7px; line-height: 1.35; }
+.proj-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+.proj-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+.tool-pill {
+  font-size: 10px; font-weight: 500; color: var(--muted);
+  background: var(--bg3); border: 1px solid var(--border);
+  padding: 3px 8px; border-radius: 4px;
+}
+
+/* ── SKILLS ── */
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.skills-sub-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 16px;
+}
+.skill-item { margin-bottom: 16px; }
+.skill-row {
+  display: flex; justify-content: space-between;
+  font-size: 13px; font-weight: 500;
+  color: #adbac7; margin-bottom: 6px;
+}
+.skill-pct { color: var(--accent); }
+.skill-bar { height: 5px; background: var(--bg3); border-radius: 4px; overflow: hidden; }
+.skill-fill {
+  height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skill-fill.go { transform: scaleX(1); }
+
+.research-wrap { display: flex; flex-direction: column; gap: 10px; }
+.research-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px; background: var(--bg2);
+  border: 1px solid var(--border); border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.research-item:hover { border-color: rgba(88,166,255,0.35); }
+.research-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.research-name { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.research-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+
+/* FOOTER */
+footer {
+  background: var(--bg2); border-top: 1px solid var(--border);
+  padding: 24px 60px; display: flex;
+  justify-content: space-between; align-items: center;
+}
+.footer-name { font-family: var(--serif); font-size: 15px; color: var(--text); }
+.footer-copy { font-size: 12px; color: var(--muted); }
+
+/* REVEAL */
+.fade { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.fade.in { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 740px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .wrap { padding: 0 16px; }
+  .intro-grid, .edu-card, .work-list, .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+  .edu-left { border-right: none; border-bottom: 1px solid var(--border); }
+  .intro-photo { margin: 0 auto; }
+  footer { flex-direction: column; gap: 6px; text-align: center; padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Varsha S</div>
+  <ul class="nav-links">
+    <li><a href="#intro">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#work">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<!-- INTRO -->
+<div class="wrap">
+<section id="intro" class="section fade">
+  <div class="intro-grid">
+    <div>
+      <h1 class="intro-name">Varsha Sathish</h1>
+      <p class="intro-role">
+        <strong>Software Design Engineer — R&D</strong> · Skanray Technologies
+      </p>
+      <p class="intro-statement">
+        Software Design Engineer working on medical imaging detector systems, real-time image acquisition pipelines, and calibration algorithms. Strong analytical mindset built from pixel-level data processing and system debugging. Aspiring to specialize in Data Science &amp; Intelligent Systems.
+      </p>
+      <div class="intro-stats">
+        <div>
+          <div class="stat-val">8.53</div>
+          <div class="stat-lbl">CGPA</div>
+        </div>
+        <div>
+          <div class="stat-val">2nd</div>
+          <div class="stat-lbl">Batch Topper</div>
+        </div>
+        <div>
+          <div class="stat-val">1+</div>
+          <div class="stat-lbl">Year in R&D</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <a href="mailto:sv9varsha@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          sv9varsha@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/varshas9" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <img class="intro-photo" src="images/profile.jpg" alt="Varsha Sathish" onerror="this.style.display='none'">
+  </div>
+</section>
+</div>
+
+<!-- EDUCATION -->
+<div class="wrap">
+<section id="education" class="section fade">
+  <h2 class="sec-title">Education</h2>
+  <div class="edu-card">
+    <div class="edu-left">
+      <div class="edu-degree">B.E — Information Science & Engineering</div>
+      <div class="edu-uni">Visvesvaraya Technological University (VTU)</div>
+      <div class="edu-period">2020 – 2024 · Bangalore, India</div>
+      <div class="edu-cgpa">8.53</div>
+      <div class="edu-cgpa-lbl">CGPA</div>
+      <div class="edu-badge-gold">🏆 Second Topper — ISE Department</div>
+    </div>
+    <div class="edu-right">
+      <div class="edu-right-label">Core Subjects</div>
+      <ul class="course-list">
+        <li>Data Structures & Algorithms</li>
+        <li>Mathematics & Statistics</li>
+        <li>Database Management Systems</li>
+        <li>Operating Systems</li>
+        <li>Machine Learning Fundamentals</li>
+        <li>Data Mining & Data Warehousing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- WORK EXPERIENCE -->
+<div class="wrap">
+<section id="work" class="section fade">
+  <h2 class="sec-title">Work Experience</h2>
+  <div class="work-card">
+    <div class="work-header">
+      <div>
+        <div class="work-role">Software Design Engineer — R&D</div>
+        <div class="work-company">Skanray Technologies · Bangalore, India</div>
+      </div>
+      <div class="work-period">July 2024 – Present</div>
+    </div>
+    <div class="work-body">
+      <ul class="work-list">
+        <li>Integrated CMOS detector software into C-Arm imaging systems</li>
+        <li>Developed dark, gain, and defect correction pipelines</li>
+        <li>Analyzed noise patterns and image artifacts</li>
+        <li>Handled large raw frame datasets</li>
+        <li>Optimized real-time acquisition threads in C++</li>
+        <li>Built GUI tools for calibration and diagnostics</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PROJECTS -->
+<div class="wrap">
+<section id="projects" class="section fade">
+  <h2 class="sec-title">Projects & Research</h2>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/detector.jpeg" alt="Medical Imaging"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="proj-img-placeholder" style="display:none">🏥</div>
+      <div class="proj-body">
+        <div class="proj-tag">Industry · Medical Imaging</div>
+        <div class="proj-title">Detector Calibration Pipeline</div>
+        <p class="proj-desc">Designed and implemented the full image correction chain for a CMOS flat-panel detector — covering dark offset, gain uniformity, and defect masking to meet clinical image quality standards.</p>
+        <div class="proj-tools">
+          <span class="tool-pill">C++</span>
+          <span class="tool-pill">GenICam</span>
+          <span class="tool-pill">GigE Vision</span>
+          <span class="tool-pill">gtkmm</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/cvd.jpeg" alt="CVD Prediction"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="proj-img-placeholder" style="display:none">💓</div>
+      <div class="proj-body">
+        <div class="proj-tag">Academic · Machine Learning</div>
+        <div class="proj-title">Cardiovascular Diseases Prediction Using Machine Learning</div>
+        <p class="proj-desc">Built and compared classification models to predict heart disease from patient data, with a focus on feature importance and handling class imbalance.</p>
+        <div class="proj-tools">
+          <span class="tool-pill">Python</span>
+          <span class="tool-pill">NumPy</span>
+          <span class="tool-pill">Pandas</span>
+          <span class="tool-pill">Jupyter</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/iotbot.jpeg" alt="IoT Bot"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="proj-img-placeholder" style="display:none">🤖</div>
+      <div class="proj-body">
+        <div class="proj-tag">Academic · Embedded / IoT</div>
+        <div class="proj-title">Prototype-Based Military Bot Using IoT</div>
+        <p class="proj-desc">Remotely operated ground vehicle with environmental sensing, live video feed, and a browser-based control interface built around an ESP8266 microcontroller.</p>
+        <div class="proj-tools">
+          <span class="tool-pill">ESP8266</span>
+          <span class="tool-pill">C</span>
+          <span class="tool-pill">IoT</span>
+          <span class="tool-pill">Sensor Integration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <img class="proj-img" src="images/cake.png" alt="Cake Shop"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="proj-img-placeholder" style="display:none">🎂</div>
+      <div class="proj-body">
+        <div class="proj-tag">Academic · Full-Stack</div>
+        <div class="proj-title">Cake Shop Management System</div>
+        <p class="proj-desc">Desktop application for order placement, inventory tracking, and billing — with a relational database backend and a GUI designed for non-technical users.</p>
+        <div class="proj-tools">
+          <span class="tool-pill">Java</span>
+          <span class="tool-pill">Java Swing</span>
+          <span class="tool-pill">MySQL</span>
+          <span class="tool-pill">XAMPP</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- SKILLS -->
+<div class="wrap">
+<section id="skills" class="section fade">
+  <h2 class="sec-title">Skills & Research Interests</h2>
+  <div class="skills-grid">
+    <div>
+      <p class="skills-sub-label">Proficiency</p>
+      <div class="skill-item">
+        <div class="skill-row"><span>C++</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.80"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span>Python</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.75"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span>Machine Learning</span><span class="skill-pct">70%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.70"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span>SQL</span><span class="skill-pct">60%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="0.60"></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="skills-sub-label">Research Interests</p>
+      <div class="research-wrap">
+        <div class="research-item">
+          <div class="research-icon">🧠</div>
+          <div>
+            <div class="research-name">AI in Medical Imaging</div>
+            <div class="research-desc">Using deep learning to enhance image quality and support diagnostic decision-making in radiology and fluoroscopy.</div>
+          </div>
+        </div>
+        <div class="research-item">
+          <div class="research-icon">🔬</div>
+          <div>
+            <div class="research-name">Pattern Recognition & Signal Processing</div>
+            <div class="research-desc">Detecting anomalies and extracting meaningful features from raw sensor and image data.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Varsha S</div>
+  <div class="footer-copy">Software Design Engineer</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        const w = parseFloat(bar.getAttribute('data-w'));
+        setTimeout(() => { bar.style.transform = `scaleX(${w})`; bar.classList.add('go'); }, 100);
+      });
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
